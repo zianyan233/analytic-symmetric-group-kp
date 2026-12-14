@@ -1,0 +1,49 @@
+{
+  "source": {
+    "LastTouch": "860b6f9e8c13a02b7a67ad822e2cab91aa46e04f71d869fc9a75c51025c3615d"
+  },
+  "rows": [
+    {
+      "name": "LastTouch",
+      "rc": 0,
+      "elapsed": 9.913,
+      "rss_sample": 950952,
+      "rss_child_highwater": 959368,
+      "min_mem": 8496316,
+      "min_disk": [
+        6419296,
+        5103192
+      ],
+      "stdout_sha": "c348106bde84646a956a0565f51169218922f16d0bf3e90320ad9172960e5f4a",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "AnalyticKP.card_pinned_factorial_le",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "AnalyticKP.last_touch_branch_factorial_le",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "AnalyticKP.card_le_mul_of_fibres",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

@@ -1,0 +1,791 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFileExists{fonts/lmroman10-regular.otf}{
+\setmainfont{lmroman10-regular.otf}[Path=fonts/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setmathfont{latinmodern-math.otf}[Path=fonts/]
+\setmonofont{lmmono10-regular.otf}[Path=fonts/]
+}{\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\rule{.65ex}{.65ex}\par}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Wron}{\operatorname{Wr}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\hypersetup{pdftitle={Analytic convergence of the symmetric-group KP series},
+  pdfauthor={Yuanhongde Wang}}
+\title{Analytic convergence of the symmetric-group KP series}
+\author{Yuanhongde Wang\\[2pt]
+  \small ORCID: \href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Karp and Purbhoo's supported-permutation series is a formal
+\(\tau\)-function of the KP hierarchy. We give an analytic version of
+their Theorem~5.25, as asked in Problem~5.26. Absolute summability of the
+reciprocals of the parameters gives an entire function with values in a
+commutative Banach subalgebra of \(\ell^1(\Sn_\infty)\) and implies an
+analytic Hirota contour identity. For the normalized regular trace
+norms we obtain an exact convergence criterion: after a linear gauge
+it is square summability for \(1\le r\le2\), a vanishing weak-\(\ell^{r/(r-1)}\)
+condition for \(2<r<\infty\), and absolute summability for \(r=\infty\).
+The raw series additionally requires convergence of the ordered sum
+of the reciprocals. We also construct a scalar trace-class Sato
+realization and a sequence of compatible spaces of entire functions
+whose ordinary Wronskians converge to the prescribed canonical
+product.
+\end{abstract}
+
+\section{The problem and the convergence theorem}
+
+Karp and Purbhoo \cite{KP} construct commuting coefficients for
+the Wronski map and use a KP identity to prove their Pl\"ucker
+relations. In \S5.5 of the preprint, Theorem~5.25 passes from the finite
+symmetric groups to the group \(\Sn_\infty\) of finitely supported
+permutations, keeping the reciprocals of the parameters formal.
+Problem~5.26 asks for an analytic version when the parameters are
+nonzero complex numbers satisfying an appropriate convergence
+condition. The numbering here refers to arXiv:2309.04645v2.
+
+Fix such a sequence \(z_i\) and put \(w_i=z_i^{-1}\) and
+\(S_N=\sum_{i=1}^N w_i\). For \(X\subseteq[N]\) and
+\(\sigma\in\Sn_X\), regard \(\sigma\) as an element of \(\Sn_N\)
+by letting it fix the complement. The cycles on \(X\), including
+its fixed points, determine
+\[
+ w_X=\prod_{i\in X}w_i,\qquad
+ p(\sigma,X)=\prod_{\text{cycles }c\text{ on }X}p_{|c|}.
+\]
+Use power sums \(p=(p_k)_{k\ge1}\); the corresponding KP times are
+\(p_k/k\). Define in \(\C[\Sn_N]\)
+\begin{equation}\label{eq:series}
+  T_N(p)=\sum_{X\subseteq[N]}\sum_{\sigma\in\Sn_X}
+         w_X p(\sigma,X)\,\sigma,\qquad
+  U_N(p)=e^{-p_1 S_N}T_N(p).
+\end{equation}
+The first expression is the rescaling by \(\prod_{i=1}^N w_i\) of
+\cite[Theorem~4.3 and (4.2)]{KP}; it is the \(N\)-th truncation in
+Theorem~5.25. The second is a gauge used for convergence.
+
+For \(\rho>0\) use the complex Banach space
+\[
+ \mathcal B_\rho=\{p:\|p\|_\rho:=\sup_{k\ge1}|p_k|\rho^{-k}<\infty\}.
+\]
+All convergence of functions of \(p\) below is uniform on every
+bounded ball of every \(\mathcal B_\rho\). For
+\(A\in\C[\Sn_N]\) let \(\|A\|_r\) denote the Schatten norm of its
+left regular matrix with normalized trace
+\(\tr_N=\TV/N!\), and let \(\|A\|_\infty\) be the operator norm.
+These norms agree under the group algebra embeddings: the restriction
+of the larger regular representation to the subgroup is a direct sum
+of regular copies. Write \(\mathcal L^r\) for the corresponding
+completion of \(\C[\Sn_\infty]\). For clarity, the group convolution
+norm \(\|\sum_\sigma a_\sigma\sigma\|_{\ell^1}=\sum_\sigma|a_\sigma|\)
+is different from the regular trace norm \(\|\cdot\|_1\).
+
+\begin{theorem}\label{thm:main}
+The sequence \(U_N\) converges in the stated topology with values in
+\(\mathcal L^r\) if and only if the respective condition holds:
+\[
+\begin{array}{ll}
+ 1\le r\le2: & w\in\ell^2,\\
+ 2<r<\infty: & w_i\to0
+ \ \text{and}\ m^{\,1-1/r}w_m^*\to0,\\
+ r=\infty: & w\in\ell^1.
+\end{array}
+\]
+Here \(w_m^*\) is the decreasing rearrangement of \((|w_i|)\) when
+\(w_i\to0\). For \(T_N\) there is the additional necessary and
+sufficient condition that \(\sum_i w_i\) converge in its given order.
+Under the \(r=\infty\) condition, both series converge in the stronger
+group convolution norm. All limits are entire on each \(\mathcal
+B_\rho\).
+
+For every limit \(F=T\) or \(F=U\) so obtained, \(p,q\in\mathcal
+B_\rho\), and \(0<t<1/\rho\), the analytic identity
+\begin{equation}\label{eq:Hirota}
+ \frac{1}{2\pi\mathrm i}\int_{|\zeta|=t}
+ \exp\left(\sum_{k\ge1}\frac{(p_k-q_k)\zeta^k}{k}\right)
+ F(p-[\zeta^{-1}])F(q+[\zeta^{-1}])\dd\zeta=0
+\end{equation}
+holds, with \([x]_k=x^k\) and counterclockwise orientation. At the
+\(\ell^1\) endpoint the products and integral lie in the closed
+commutative unital algebra generated by the Taylor coefficients.
+For other \(r\) the displayed products and integral are taken in
+\(\mathcal L^1\) using the common \(\mathcal L^2\) limit.
+\end{theorem}
+
+The exact threshold concerns convergence of the specified truncations,
+with all time balls and normalized regular norms as above. It is not
+a claim about all possible analytic continuation procedures or
+coefficient representations. In particular, the raw \(\ell^1\)
+statement alone supplies the requested analytic version of the
+formal series. The proof uses the finite theorem of Karp and
+Purbhoo; the additional analytic ingredients are norm estimates for
+the truncations and the passage through their Hirota identity.
+The scalar construction in \S\ref{sec:sato} uses the classical
+Giambelli and determinant framework \cite{NOS,SW,Simon}.
+It does not require a common eigenvector as \(N\) varies.
+Zhu's positivity theorem \cite{Zhu} concerns finite universal
+Pl\"ucker coordinates with one negative parameter and a relation to
+the Octopus inequality; our convergence conditions do not impose that
+real sign pattern or assert positivity.
+
+\section{Support separation and the endpoint estimates}
+
+Write \(D(M)\) for the set of permutations with moved support exactly
+\(M\), regarded as permutations of the ambient set. It includes the
+identity when \(M=\varnothing\). Separate the moved support from the
+optional fixed points in \(X\). The part of \(U_N\) of moved support
+size \(m\) is
+\begin{align}
+ X_{m,N}(p)&=\sum_{\substack{M\subseteq[N]\\ |M|=m}}
+ c_{M,N}(p_1) w_M
+ \sum_{\sigma\in D(M)}p(\sigma,M)\,\sigma,\label{eq:m-block}\\
+ c_{M,N}(p_1)&=
+ e^{-p_1\sum_{i\in M}w_i}
+ \prod_{\substack{i\le N\\i\notin M}}(1+p_1w_i)e^{-p_1w_i}.
+ \label{eq:canonical}
+\end{align}
+The fixed points have been summed independently, so these equations
+involve no division by the factors \(1+p_1w_i\).
+
+If \(w\in\ell^2\), the product in \eqref{eq:canonical} converges
+locally uniformly for each fixed \(M\). Indeed, its factors differ
+from \(1\) by \(O(|w_i|^2)\) locally uniformly in \(p_1\) on the tail.
+On any given time ball \(\|p\|_\rho\le K\), the absolute value of a
+coefficient in \eqref{eq:m-block} is at most \(AB^m|w_M|\), for
+constants \(A,B\) independent of \(m,M,N\). To see this, use
+\[
+ |p(\sigma,M)|\le(\rho\max(1,K))^m,\qquad
+ |(1+v)e^{-v}|\le e^{|v|^2/2},\qquad
+ \left|\sum_{i\in M}w_i\right|\le \sqrt m\,\|w\|_{\ell^2}.
+\]
+The middle inequality follows from \(1+x\le e^x\) applied to
+\(x=2\operatorname{Re}v+|v|^2\). These estimates bound
+\(|c_{M,N}|\) by
+\(\exp(K\rho\sqrt m\,\|w\|_{\ell^2}
+ +(K\rho)^2\|w\|_{\ell^2}^2/2)\), as needed.
+
+\begin{lemma}\label{lem:symmetric}
+For a nonnegative summable sequence \(a\), if \(e_m(a)\) is its
+\(m\)-th elementary symmetric sum, then
+\((m!\,e_m(a))^{1/m}\longrightarrow0\).
+\end{lemma}
+\begin{proof}
+Split \(a\) after \(h\) terms with tail sum at most \(\delta>0\).
+The \(k\)-th elementary symmetric sum of the tail is at most
+\(\delta^k/k!\), by expanding the \(k\)-th power of its sum.
+Consequently
+\[
+ m!\,e_m(a)\le
+ \sum_{j=0}^{\min(h,m)} e_j(a_1,\ldots,a_h)m^j\delta^{m-j}.
+\]
+For fixed \(\delta,h\) the upper limit of the \(m\)-th roots is at
+most \(\delta\). Let \(\delta\) tend to zero.
+\end{proof}
+
+Distinct moved supports contribute disjoint sets of group elements.
+The normalized trace \(\mathcal L^2\) norm is the Euclidean norm of
+the group coefficients. Therefore
+\begin{equation}\label{eq:two-bound}
+ \|X_{m,N}(p)\|_2\le AB^m\big(m!\,e_m(|w|^2)\big)^{1/2}.
+\end{equation}
+With \(m\) fixed, the coefficients for a fixed support converge
+uniformly on the time ball by \eqref{eq:canonical}. The square
+summability of their majorant in \eqref{eq:two-bound} bounds all
+omitted supports uniformly. Lemma~\ref{lem:symmetric} then permits
+summation over \(m\), giving convergence in \(\mathcal L^2\) and
+hence in each \(\mathcal L^r\) for \(1\le r\le2\).
+
+For the convolution norm when \(w\in\ell^1\), one can bound the raw
+series directly. Its supported terms of size \(|X|=m\), before
+combining equal permutations, have total absolute value at most
+\[
+  (\rho\max(1,K))^m m!\,e_m(|w|).
+\]
+Lemma~\ref{lem:symmetric} implies absolute convergence, uniformly on
+every time ball. This gives \(T\) in the convolution Banach algebra
+and \(U=e^{-p_1\sum_iw_i}T\) there as well.
+For either norm, each finite function is holomorphic in the Banach
+space of times: only finitely many coordinate maps occur, with
+polynomial dependence and, for \(U_N\), a scalar exponential.
+Their uniform limits on bounded balls are holomorphic.
+
+\section{Necessary conditions in the regular norms}
+
+A Cauchy integral on the \(p_2\)-axis shows that convergence of
+either sequence in \(\mathcal L^r\) bounds the \(r\)-norms of
+\begin{equation}\label{eq:q}
+ Q_N=\left.\frac{\partial}{\partial p_2}T_N(p)\right|_{p=0}
+     =\left.\frac{\partial}{\partial p_2}U_N(p)\right|_{p=0}
+     =\sum_{1\le i<j\le N}w_iw_j(ij).
+\end{equation}
+For a weighted transposition sum \(Q=\sum_\eta c_\eta\eta\),
+\begin{equation}\label{eq:four}
+ \|Q\|_4^4=\|Q^*Q\|_2^2\le4\|Q\|_2^4.
+\end{equation}
+The identity coefficient of \(Q^*Q\) equals \(\|Q\|_2^2\).
+For every other group element there are at most three ordered
+factorizations into two transpositions: a pair of disjoint
+transpositions has two, and a three-cycle has three. Applying
+Cauchy--Schwarz to each fiber, the sum of squares of all nonidentity
+coefficients is at most
+\(3\sum_{\eta\ne\theta}|c_\eta c_\theta|^2\).
+This proves \eqref{eq:four}. Log convexity of normalized Schatten
+norms gives \(\|Q\|_2\le\|Q\|_1^{1/3}\|Q\|_4^{2/3}\), so
+\(\|Q\|_1\ge\|Q\|_2/2\). Since
+\(\|Q_N\|_2^2=\sum_{i<j\le N}|w_iw_j|^2\), boundedness of
+\(\|Q_N\|_r\) for any \(r\ge1\) implies \(w\in\ell^2\): fix
+\(i=1\) and use \(w_1\ne0\).
+
+For \(r=\infty\) obtain a stronger conclusion by splitting the
+arguments of the \(w_i\) into eight sectors of angular width
+\(\pi/4\). For one sector let \(I\) be its index set up to \(N\)
+and let \(\xi\) be the unit vector in the left regular representation
+constant on the subgroup \(\Sn_I\) and zero elsewhere. The matrix
+element \(\langle Q_N\xi,\xi\rangle\) (with inner product linear
+in its first entry) is \(\sum_{i<j,\ i,j\in I}w_iw_j\).
+Rotate by the negative of twice the center angle. The real part of
+the result is at least
+\(2^{-1/2}\sum_{i<j,\ i,j\in I}|w_iw_j|\).
+The bound for the operator norm, with one fixed index in each
+nonempty sector, forces summability there. Hence \(w\in\ell^1\).
+
+For \(2<r<\infty\) set \(q=r/(r-1)\). Use the analytic line
+\(p_1=0\), \(p_k=x^k\) for \(k\ge2\); each \(x\)-disk lies in an
+appropriate bounded time ball. The coefficient of \(x^m\) in
+\(T_N=U_N\) on this line is
+\[
+ Y_{m,N}=\sum_{|M|=m}w_M\sum_{\sigma\in D(M)}\sigma .
+\]
+For each \(A>0\), convergence gives a constant \(C_A\) with
+\(\|Y_{m,N}\|_r\le C_A A^{-m}\) by Cauchy's estimate on \(|x|=A\).
+For \(I\subseteq[N]\) of size \(m\), the average \(P_I\) of
+\(\Sn_I\) is an orthogonal projection of normalized trace \(1/m!\).
+Only terms with \(M=I\) contribute to \(\tr_N(Y_{m,N}P_I)\),
+which equals \((!m)w_I/m!\), with \(!m\) the derangement count.
+Since \(\|P_I\|_q=(m!)^{-1/q}\), trace H\"older gives
+\[
+ \|Y_{m,N}\|_r\ge (!m)(m!)^{-1/r}|w_I|.
+\]
+We already have \(w\in\ell^2\), so the \(m\) largest weights can
+be included for large enough \(N\). Use
+\(!m\ge m!/3\) for \(m\ge2\), from the alternating inclusion--exclusion
+series for the derangement count, and
+\((m!)^{1/m}\ge m/e\). The \(m\)-th root bound implies
+\(\limsup_m m^{1/q}w_m^*\le e^{1/q}/A\). Since \(A\) is arbitrary,
+this proves the necessary vanishing condition.
+
+Finally, \(\partial T_N/\partial p_1\) at \(0\) is \(S_N\id\).
+The same Cauchy argument proves necessity of the ordered sum for
+\(T_N\). If that sum converges, the scalar functions \(e^{p_1S_N}\)
+converge uniformly on all bounded time balls, so convergence of
+the two gauges is equivalent.
+
+\section{The intermediate moment bound}
+
+Fix \(2<r<\infty\), \(q=r/(r-1)\), and suppose
+\(m^{1/q}w_m^*\to0\). In particular \(w\in\ell^2\), since \(q<2\).
+Let \(a_j=w_j^*\) and choose any \(\delta>0\). Choose a fixed
+ordering of the indices by rank in the decreasing rearrangement,
+and choose \(h\) with \(a_j\le\delta j^{-1/q}\) for \(j>h\). For
+every support \(M\) of size \(m\),
+\begin{equation}\label{eq:tail}
+ |w_M|\le D_\delta\,\delta^m
+       \prod_{j\in\operatorname{rank}(M)}j^{-1/q},
+ \qquad
+ D_\delta=\prod_{j\le h}\max(1,a_jj^{1/q}/\delta).
+\end{equation}
+We retain \(D_\delta\) as one prefactor, rather than a cost for
+each letter of the support.
+
+Let \(s\ge2\) be an even integer and \(m\ge2\).
+Expand \(\|X_{m,N}\|_s^s=\tr_N((X_{m,N}^*X_{m,N})^{s/2})\).
+Taking absolute values of the coefficients, it suffices to count
+products of \(s\) permutations (or their inverses) of moved
+support size \(m\) whose product is the identity.
+Write \(v\) for the union size. Each letter occurs at least twice,
+so \(m\le v\le sm/2\). To justify the assertion, if \(x\) occurs
+only once, every factor before that occurrence fixes \(x\);
+the single factor sends it elsewhere and the remaining product
+fixes \(x\), so by injectivity cannot send a different letter to
+\(x\).
+
+We need a bound at fixed ordered supports. Process the factors in
+their application order. If a letter \(x\) has its last
+occurrence at time \(k\), the product of the later factors fixes
+\(x\). Thus in a product equal to the identity the image of
+\(x\) immediately after time \(k\) must be \(x\). Its position
+before time \(k\) is already determined at that stage. Distinct
+letters with this last time give distinct prescribed images for
+the factor at time \(k\). If any source is outside the support,
+there are no completions; otherwise with \(\ell_k\) such letters
+there are at most \((m-\ell_k)!\) choices for the factor. This
+is also a bound when a factor is inverted in the trace expansion,
+since inversion is a bijection on permutations of a specified
+moved support. As \(\sum_k\ell_k=v\), the count is at most
+\begin{equation}\label{eq:count}
+ \prod_{k=1}^s(m-\ell_k)!\le m^{sm-v}.
+\end{equation}
+
+For each union of \(v\) distinct ranks \(j_1<\cdots<j_v\), specify
+the subset of times in which each rank occurs.
+There are at most \(2^{sv}\) such patterns. The multiplicities
+\(d_i\) satisfy \(2\le d_i\le s\) and \(\sum_i d_i=sm\). For one
+pattern the sum of the rank weights in \eqref{eq:tail} is bounded by
+\begin{align}
+ \sum_{j_1<\cdots<j_v}\prod_i j_i^{-d_i/q}
+ &\le \prod_{i=1}^v i^{-(d_i-2)/q}\,
+              e_v\big((j^{-2/q})_{j\ge1}\big) \notag\\
+ &\le C_{s,q}^{\,v}\,v^{-sm/q}.\label{eq:rank-sum}
+\end{align}
+In the first step use \(j_i\ge i\). To see the second, write the
+first factor as \(v^{-(sm-2v)/q}\) times a product bounded by
+\(\exp((s-2)v/q)\), since
+\(\sum_{i=1}^v\log(v/i)\le v\). For \(b=2/q>1\) the rest follows
+from
+\[
+ v^{bv}e_v\big((j^{-b})_{j\ge1}\big)
+ \le \prod_{j\ge1}\big(1+(v/j)^b\big)
+ \le \exp\big((\log 2+b+1/(b-1))v\big).
+\]
+The last bound follows on taking logarithms, summing
+\(\log 2+b\log(v/j)\) for \(j\le v\), and using
+\(\sum_{j>v}(v/j)^b\le v/(b-1)\) for the tail.
+
+Now use \(AB^m\) from \eqref{eq:m-block}, the weight bound
+\eqref{eq:tail}, and \eqref{eq:count}--\eqref{eq:rank-sum}.
+In the sum over \(v\), use \(m\le v\le sm/2\) to bound
+\(m^{sm-v}v^{-sm/q}\le m^{sm-m-sm/q}\); the constants to the
+power \(v\) and the number of possible \(v\)'s cost at most an
+exponential in \(m\) depending only on \(s,q\). After taking the
+\(s\)-th root, there is a constant \(C'_{s,q}\) independent of
+\(\delta\) and the time ball such that
+\begin{equation}\label{eq:moment}
+ \|X_{m,N}(p)\|_s\le
+ A D_\delta (C'_{s,q}B\delta)^m
+ m^{m(1-1/s-1/q)}.
+\end{equation}
+Interpolate in \(1/s\) between \(s=2\) and an even \(s>r\). The
+interpolated power of \(m\) is zero at \(r\), because
+\(1/r+1/q=1\). Choose \(\delta\) small enough that the resulting
+exponential factor is less than \(1\). This gives summable
+uniform bounds over \(m\).
+
+For fixed \(m\), the same trace expansion bounds the norm of
+\(X_{m,N'}-X_{m,N}\) by a summable majorant: perform it in the
+larger group with missing coefficients set to zero, using twice the
+coefficient bound preceding \eqref{eq:tail} for the difference.
+For each fixed tuple of supports and permutations, the coefficient
+differences tend uniformly to zero by \eqref{eq:canonical}. The
+absolute sum of the majorant is finite by
+\eqref{eq:count}--\eqref{eq:rank-sum}. Dominated convergence gives
+convergence for that \(m\) in the even \(s\)-norm, hence in the
+\(r\)-norm. The \(m=0\) term is just the scalar canonical product,
+and the \(m=1\) term vanishes. Summing the uniform tail bound
+proves the remaining sufficiency in Theorem~\ref{thm:main};
+holomorphy follows as in the endpoint case.
+
+For example, at fixed \(2<r<\infty\) the weights
+\((-1)^j j^{-1/q}/\log(j+1)\) satisfy the regular \(r\)-norm
+criterion and the ordered-sum condition, while
+\((-1)^j j^{-1/q}\) fails that norm criterion despite satisfying
+the square-summability and ordered-sum conditions.
+
+\section{Analytic Hirota identity and exponential specialization}
+\label{sec:hirota}
+
+In the conventions of \cite[\S2.3.2]{KP},
+\(p_k^\perp=k\partial_{p_k}\).
+Thus \(B(\zeta)=H(\zeta)E^\perp(-\zeta^{-1})\) acts by
+shifting the power sums by \(-[\zeta^{-1}]\) and then multiplying
+by \(\exp(\sum_k p_k\zeta^k/k)\). Similarly
+\(B^\perp(\zeta^{-1})=E(-\zeta)H^\perp(\zeta^{-1})\) gives the
+positive shift and the opposite multiplier in the other variables.
+For \(T_N\) the shifted product has no \(\zeta\)-powers below
+\(-2N\), so the coefficient of \(\zeta^{-1}\) is computed using
+only finitely many terms of the exponential. Its vanishing in
+\cite[(2.19), Theorem~4.3]{KP} is exactly the contour identity
+\eqref{eq:Hirota}. For \(U_N\), the two gauge factors multiply
+to \(e^{-(p_1+q_1)S_N}\), independent of \(\zeta\), so the
+identity holds in that gauge also.
+
+On \(|\zeta|=t<1/\rho\), the exponential converges absolutely
+and uniformly. Choose \(R>\max(\rho,1/t)\). Both shifted sequences
+stay in a bounded ball of \(\mathcal B_R\), and vary holomorphically
+on the annulus \(1/R<|\zeta|<1/\rho\). In the convolution
+Banach algebra, norm continuity of multiplication gives uniform
+convergence of the integrands. In the other cases \(w\in\ell^2\),
+and the \(\mathcal L^2\) limits agree with the ones in the
+specified norms by the norm inequalities or, for \(r<2\), by
+their construction. Trace H\"older
+\(\|AB\|_1\le\|A\|_2\|B\|_2\), first in common finite groups
+and then by completion, gives uniform convergence in
+\(\mathcal L^1\). The integral of the limit is therefore zero.
+This also justifies pairwise commutation of the limiting Taylor
+coefficients, with products in the same spaces: each coefficient
+is captured by Cauchy integrals in finitely many time coordinates,
+and the two finite coefficients commute for a fixed \(N\).
+
+At the convolution endpoint, let \(\mathcal A\) be the closed
+unital subalgebra generated by these coefficients. It is
+commutative. Each evaluation at a finitely supported time is in
+\(\mathcal A\) by its finite-dimensional entire Taylor expansion.
+For an arbitrary \(p\in\mathcal B_\rho\), the coordinate
+truncations \(p^{[k]}\) converge in \(\mathcal B_R\) for any
+\(R>\rho\), since
+\[
+ \|p-p^{[k]}\|_R\le\|p\|_\rho(\rho/R)^{k+1}.
+\]
+The entire limit on \(\mathcal B_R\) is continuous, so
+\(F(p)\in\mathcal A\). This step does not assert density of
+finite-support times in \(\mathcal B_\rho\) itself.
+
+The exponential specialization of \cite[Remark~2.21]{KP} is
+\(p_1=u\), \(p_k=0\) for \(k\ge2\).
+Then only identity permutations survive and
+\begin{equation}\label{eq:special}
+ T_N(u,0,\ldots)=\left(\prod_{i=1}^N(1+u w_i)\right)\id,\qquad
+ U_N(u,0,\ldots)=\left(\prod_{i=1}^N(1+u w_i)e^{-u w_i}\right)\id.
+\end{equation}
+These products converge locally uniformly in \(u\) in their
+respective ranges of the theorem. Indeed the second is a canonical
+product for \(w\in\ell^2\), and the first adds \(e^{u\sum_iw_i}\)
+when the ordered sum exists. Their zeros are \(-z_i\), with
+multiplicities: on every compact set the tail can be chosen with
+\(|u w_i|<1/2\); there the logarithms of the corrected factors are
+absolutely summable, and the tail is nonzero. Write \(\mathcal W(u)\)
+for the appropriate scalar product in \eqref{eq:special} after
+letting \(N\to\infty\).
+
+\section{A scalar Sato realization and ordinary Wronskian approximation}
+\label{sec:sato}
+
+We distinguish the algebra-valued exponential specialization in
+\eqref{eq:special}, the specialization of a scalar Fredholm
+\(\tau\)-function, and ordinary Wronskians of finite-dimensional
+spaces of entire functions. The first two yield the same scalar
+product \(\mathcal W\), after dropping \(\id\) in the first; the
+third yields \(\mathcal W\) as a locally uniform limit.
+
+\begin{theorem}\label{thm:sato}
+Assume \(w\in\ell^2\), and use \(F_N=U_N\); one may instead use
+\(F_N=T_N\) if \(\sum_i w_i\) converges in the given order.
+There exists a scalar analytic KP function \(\tau\), a subsequential
+limit of character evaluations of the \(F_N\), such that
+\(\tau(u,0,\ldots)=\mathcal W(u)\). Its normalized big-cell graph
+is given by a matrix \(H=(H_{ab})_{a,b\ge0}\) satisfying
+\[
+  \sum_{a,b\ge0}|H_{ab}|j^{a+b+1}<\infty
+  \qquad\text{for every integer }j\ge1.
+\]
+In particular the graph coordinate on each circle of radius \(R>0\)
+is trace class. There are \(d\)-dimensional spaces \(V_d\) of
+entire functions such that zero-constant integration maps
+\(V_d\) into \(V_{d+1}\), and their normalized ordinary Wronskians
+converge to \(\mathcal W\), locally uniformly faster than any
+fixed geometric rate in \(d\).
+\end{theorem}
+
+\subsection{Extracting bounded scalar graph coordinates}
+
+At fixed \(N\), choose a common invariant full flag for the complex
+commuting coefficient algebra of \(F_N\). Such a flag is obtained by
+successively finding a common eigenvector and passing to the quotient.
+An orthonormal basis adapted to the flag gives upper triangular
+matrices. Each diagonal entry is a unital multiplicative linear
+functional \(\phi_{N,l}\) on that algebra. Averaging with
+\(l\) uniform on the \(N!\) diagonal positions gives, for every
+\(A\) in the algebra,
+\begin{equation}\label{eq:characters}
+ \mathbb E_l|\phi_{N,l}(A)|^2\le\|A\|_2^2.
+\end{equation}
+This follows by summing the squares on the diagonal and comparing
+to the sum of squares of all entries.
+
+Let \(b^N_{ab}\) be the Schur coefficient of \(F_N\) at the hook
+\((a\mid b)=(a+1,1^b)\). Substitute the power sums
+\(p_k=x^k-(-y)^k\), denoted \(p=[x]-[-y]\). The complete symmetric
+generating function is \((1+yt)/(1-xt)\).
+If a partition contains a \(2\) by \(2\) square, the first two rows
+of its Jacobi--Trudi matrix are proportional, because
+\(h_j=(x+y)x^{j-1}\) when \(j\ge1\).
+The hook Jacobi--Trudi formula gives
+\(s_{(a\mid b)}=(x+y)x^a y^b\) under this substitution: expand the
+hook as \(\sum_{i=0}^b(-1)^i h_{a+1+i}e_{b-i}\) and use
+\(e_j=(x+y)y^{j-1}\) for \(j\ge1\).
+Therefore
+\begin{equation}\label{eq:hook-generating}
+ \frac{F_N([x]-[-y])-\id}{x+y}
+   =\sum_{a,b\ge0}b^N_{ab}x^a y^b.
+\end{equation}
+The numerator vanishes at \(x=-y\) because \(F_N(0)=\id\).
+Changing coordinates to \(x+y,y\) and expanding in the first
+coordinate shows that the quotient is entire. The right side
+is its Taylor expansion by weighted-homogeneous specialization.
+
+On \(|x|=2L,\ |y|=L\), the denominator has modulus at least \(L\)
+and the numerator is uniformly bounded in \(\mathcal L^2\)
+by Theorem~\ref{thm:main}: these time sequences lie in a
+bounded ball of \(\mathcal B_{2L}\). Hence for every \(L>0\)
+\begin{equation}\label{eq:hook-decay}
+ \|b^N_{ab}\|_2\le M_L(2L)^{-a}L^{-b},
+\end{equation}
+uniformly in \(N\), by two Cauchy integrals.
+Set \(H^{N,l}_{ab}=(-1)^b\phi_{N,l}(b^N_{ab})\) and
+\(J_j(K)=\sum_{a,b\ge0}|K_{ab}|j^{a+b+1}\) for a matrix \(K\).
+By \eqref{eq:characters}, \eqref{eq:hook-decay}, and \(L>j\),
+\(\mathbb E_l J_j(H^{N,l})\) is bounded by a constant \(C_j\)
+independent of \(N\). For each \(N\) choose a single position \(l_N\)
+with
+\[
+ \sum_{j\ge1}\frac{2^{-j}J_j(H^{N,l_N})}{1+C_j}\le1 .
+\]
+This is possible by averaging. The resulting matrices
+\(H^{(N)}=H^{N,l_N}\) satisfy \(J_j(H^{(N)})\le2^j(1+C_j)\)
+simultaneously. Choose a subsequence converging entrywise to a
+matrix \(H\). Each weighted sum is finite for \(H\) by the same
+bounds on finite sums. Moreover, the \(J_{2j}\) bound makes the
+tails \(a+b+1\ge d\) of \(J_j\) at most a constant times \(2^{-d}\).
+Thus \(J_j(H^{(N)}-H)\to0\) on the chosen subsequence for every \(j\).
+No compatibility between the finite characters is required.
+
+\subsection{Fredholm evaluation and signs}
+
+For \(p\in\mathcal B_\rho\) and \(R>\rho\) put
+\begin{align}
+ H_R(a,b)&=R^{a+b+1}H_{ab},\label{eq:H_R}\\
+ C_R(p)(b,a)&=R^{-(a+b+1)}(-1)^b s_{(a\mid b)}(p).\label{eq:C_R}
+\end{align}
+Both have absolutely summable entries. For \(H_R\) this follows
+from a \(J_j\) bound. For \(C_R\), the identity
+\begin{equation}\label{eq:hook-sign}
+ (-1)^b s_{(a\mid b)}
+      =\sum_{i=0}^b (-1)^{b-i}e_{b-i}\,h_{a+i+1}
+\end{equation}
+and Cauchy estimates for the complete and elementary symmetric
+generating functions on any radius \(r_0\) with
+\(1/R<r_0<1/\rho\) give a bound by a constant times
+\((b+1)(Rr_0)^{-(a+b+1)}\), uniformly on bounded time balls.
+Absolute summability gives the trace-class bound by writing the
+matrix as a sum of rank-one coordinate operators.
+
+For precision about the Sato convention, on the circle \(|s|=R\)
+identify the negative-power subspace using the normalized basis
+\(R^{b+1}s^{-b-1}\) and the nonnegative-power subspace using
+\(R^{-a}s^a\).
+The graph has coordinate \(H_R\) from the negative to the
+nonnegative subspace and projects isomorphically to the negative
+subspace. Multiplication by
+\(\exp(\sum_{k\ge1}p_k s^{-k}/k)\) has blocks into the negative
+subspace
+\[
+  A_{bc}=R^{-(b-c)}h_{b-c}\quad(b\ge c),\qquad
+  B_{ba}=R^{-(a+b+1)}h_{a+b+1}.
+\]
+The remaining entries of \(A\) vanish. Its inverse is triangular
+with entries \(R^{-(b-c)}(-1)^{b-c}e_{b-c}\) for \(b\ge c\);
+this is the convolution inverse of the complete symmetric
+generating series. All relevant coefficient series are absolutely
+summable on \(|s|=R\), giving bounded operators and the stated
+inverse. Formula \eqref{eq:hook-sign} shows \(C_R=A^{-1}B\).
+With this orientation the normalized graph determinant is
+\(\det(I+C_R(p)H_R)\), the usual Fredholm expression for a
+big-cell graph in the indicated polarization \cite[\S3]{SW}.
+
+For the finite character \(\phi_{N,l_N}\), write \(H_R^{(N)}\)
+for \eqref{eq:H_R} formed from \(H^{(N)}\). We claim
+\begin{equation}\label{eq:det-character}
+ \phi_{N,l_N}(F_N(p))=\det(I+C_R(p)H_R^{(N)}).
+\end{equation}
+The left side is a scalar formal KP series with constant term
+one: multiplicativity preserves the finite Hirota identity and
+the linear gauge also preserves it. By the normalized scalar
+Giambelli identity \cite{NOS}, its Schur coefficients are
+Giambelli determinants in its hook coefficients.
+
+To verify the equality analytically, scale the power sums on the
+left by \(p_k\mapsto\lambda^k p_k\). For the determinant side put
+\(\lambda^{a+b+1}\) on the \(a,b\) entry of \(H_R^{(N)}\) and
+keep \(C_R(p)\) fixed. This is entire in \(\lambda\) in trace norm
+from the \(J_j\) estimates, so its Fredholm determinant is entire.
+In finite matrix truncations, expand the determinant by principal
+minors and apply Cauchy--Binet to their products. A term of size
+\(d\) corresponds to distinct arm indices \(a_1,\ldots,a_d\)
+and distinct leg indices \(b_1,\ldots,b_d\). Its power of
+\(\lambda\) is \(d+\sum a_i+\sum b_i\), so each Taylor
+coefficient stabilizes at a finite truncation. By continuity of
+Fredholm determinants in trace norm \cite[Chapter~3]{Simon}, these
+are the actual Taylor coefficients in the infinite determinant.
+Ordering the arms and legs decreasingly gives the Frobenius
+coordinates of a partition. The powers of \(R\) cancel between
+the two minors. The first minor, transposed, carries the sign
+\((-1)^{\sum b_i}\) times a Schur-hook determinant; the second
+carries the same sign times the determinant of the character's
+hook coefficients. Reversing both index orders changes neither
+sign product. Ordinary Schur Giambelli and scalar KP Giambelli
+thus identify these coefficients with those of the left side.
+Equality of the entire functions in \(\lambda\) proves
+\eqref{eq:det-character} at \(\lambda=1\).
+
+On the subsequence, \(H_R^{(N)}\to H_R\) in trace norm, and
+\(C_R(p)\) has bounded trace norm on each given time ball when
+\(R>\rho\). By trace-norm continuity of determinants, uniform
+on bounded trace-norm sets, the limit of \eqref{eq:det-character}
+is
+\[
+ \tau(p)=\det(I+C_R(p)H_R).
+\]
+The limit is independent of \(R>\rho\), because the left sides of
+\eqref{eq:det-character} were independent of \(R\).
+It is entire on the time balls, and the scalar Hirota contour
+identity follows by the same uniform-convergence argument as in
+\S\ref{sec:hirota}. Its exponential specialization is
+\(\tau(u,0,\ldots)=\mathcal W(u)\), since the finite
+\eqref{eq:special} is scalar times the algebra identity.
+This proves the scalar Fredholm part of Theorem~\ref{thm:sato}.
+At the \(\ell^1\) endpoint one also has the canonical bounded
+augmentation character on the group algebra, which gives a scalar
+analytic \(\tau\)-function directly without subsequence extraction.
+
+\subsection{Ordinary Wronskians of compatible entire spaces}
+
+For \(d\ge1\) and \(0\le j<d\), set
+\begin{equation}\label{eq:ordinary}
+ f_j^{(d)}(u)=\frac{u^j}{j!}+
+       \sum_{a\ge0}H_{a,d-1-j}\frac{u^{d+a}}{(d+a)!}.
+\end{equation}
+These functions are entire, their first \(d\) Taylor jets
+have identity matrix at \(0\), and their span \(V_d\) has
+dimension \(d\). Integrating with zero constant sends
+\(f_j^{(d)}\) to \(f_{j+1}^{(d+1)}\).
+
+In the ordinary Wronskian matrix with row indexed by derivative
+order and column by \(j\), reverse both rows and columns; the
+two determinant signs cancel. With the new indices \(0\le b,c<d\)
+the matrix is \(A_d+B_d H_{*,<d}\), where
+\[
+ (A_d)_{bc}=
+ \begin{cases}u^{b-c}/(b-c)!,&b\ge c,\\ 0,&b<c,\end{cases}
+ \qquad
+ (B_d)_{ba}=u^{a+b+1}/(a+b+1)! .
+\]
+Here \(H_{*,<d}\) consists of the first \(d\) columns.
+The factor \(A_d\) is unit lower triangular and \(A_d^{-1}B_d\)
+equals the first \(d\) rows of \(C_1(u,0,\ldots)\), as follows
+from the same convolution giving \eqref{eq:hook-sign}.
+There is no restriction on \(u\) in taking \(R=1\): the
+time sequence with only \(p_1=u\) is in every \(\mathcal B_\rho\),
+and the symmetric generating functions here are entire.
+
+Let \(P_d\) project onto the first \(d\) coordinate axes of the
+leg space. We obtain the exact identity
+\begin{equation}\label{eq:ordinarydet}
+ \Wron(f_0^{(d)},\ldots,f_{d-1}^{(d)})(u)
+  =\det(I+P_dC_1 H P_d)=\det(I+C_1 H P_d).
+\end{equation}
+The second equality holds by block triangularity, since the
+finite-rank perturbation vanishes on the complementary domain.
+For the convergence, uniformly on compact \(u\)-sets,
+\[
+ \|C_1 H(I-P_d)\|_{\mathrm{tr}}
+ \le \|C_1\|_\infty\sum_{b\ge d,a\ge0}|H_{ab}|
+ \le \|C_1\|_\infty j^{-d-1}J_j(H)
+ \quad(j\ge1).
+\]
+Use trace-norm continuity of the determinant on bounded sets and
+\(\det(I+C_1 H)=\tau(u,0,\ldots)\). This proves the claimed rate
+and finishes Theorem~\ref{thm:sato}. The equality with
+\(\mathcal W\) is an equality of the Fredholm specialization and
+the limit of the ordinary Wronskians; it does not assign any
+particular \(V_d\) the entire infinite product as its ordinary
+Wronskian, or classify the inverse fiber.
+
+\section*{Reproducibility and scope of verification}
+
+The finite counting and sign checks accompanying this manuscript are
+\texttt{verify.py} and \texttt{independent.py}, both in the verification directory.
+The first checks 174,151 support quadruples, two finite moment
+suites (20 weighted transposition moments and 40 general fourth
+moments), and 135 rational Wronskians with 2,295 hook entries. The
+independent exact rational suite checks the finite Hirota residue
+for 16 independent time choices (704 supported summands and
+2,468 group products) and checks 24 rectangular graph matrices
+against ordinary Wronskians. These finite checks complement the
+proofs, not their limiting arguments.
+
+The file \verb|lean/LastTouch.lean| checks the finite combinatorial
+core of \eqref{eq:count}: prescribed-image factorial bounds, the
+last-touch branch specialization, and the one-step bound for
+multiplication over prefix fibers. Its three audited declarations are
+\begin{center}
+\begin{tabular}{l}
+\texttt{AnalyticKP.card\_pinned\_factorial\_le}\\
+\texttt{AnalyticKP.last\_touch\_branch\_factorial\_le}\\
+\texttt{AnalyticKP.card\_le\_mul\_of\_fibres}
+\end{tabular}
+\end{center}
+They compiled in Lean 4.33.1 and \texttt{\#print axioms} reported
+only subsets of \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}. The finite trace expansion, the Schatten
+norm and holomorphic convergence arguments, the passage through
+the analytic Hirota contour and the scalar Sato extraction are
+proved in the manuscript, not formalized by those declarations.
+
+AI tools were used for mathematical exploration, drafting, and
+verification assistance.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{KP}
+S. N. Karp and K. Purbhoo,
+\emph{Universal Pl\"ucker coordinates for the Wronski map and
+positivity in real Schubert calculus},
+J. Amer. Math. Soc.,
+\href{https://doi.org/10.1090/jams/1087}{doi:10.1090/jams/1087};
+preprint \href{https://arxiv.org/abs/2309.04645v2}{arXiv:2309.04645v2}.
+
+\bibitem{NOS}
+A. Nakayashiki, S. Okada and Y. Shigyo,
+\emph{On the expansion coefficients of KP tau function},
+J. Integrable Syst. \textbf{2} (2017), xyx007,
+\href{https://doi.org/10.1093/integr/xyx007}{doi:10.1093/integr/xyx007}.
+
+\bibitem{SW}
+G. Segal and G. Wilson,
+\emph{Loop groups and equations of KdV type},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{61} (1985), 5--65,
+\href{https://doi.org/10.1007/BF02698802}{doi:10.1007/BF02698802}.
+
+\bibitem{Simon}
+B. Simon,
+\emph{Trace Ideals and Their Applications},
+2nd ed., Mathematical Surveys and Monographs \textbf{120},
+Amer. Math. Soc., Providence, RI, 2005,
+\href{https://doi.org/10.1090/surv/120}{doi:10.1090/surv/120}.
+
+\bibitem{Zhu}
+H. Zhu,
+\emph{Universal Pl\"ucker positivity and the Octopus inequality},
+2026, \href{https://arxiv.org/abs/2609.03746}{arXiv:2609.03746}.
+
+\end{thebibliography}
+
+\end{document}

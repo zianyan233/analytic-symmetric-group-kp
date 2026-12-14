@@ -1,0 +1,4 @@
+{'support_quadruples': 174151, 'with_identity_words': 22239, 'identity_words': 336400, 'transposition_pairs': 812}
+{'transposition_moments': 20, 'general_fourth_moments': 40}
+{'wronskians': 135, 'hook_values': 2295, 'integrated_polynomials': 45}
+Exact finite checks passed; no assertion about the analytic limit from tests alone.

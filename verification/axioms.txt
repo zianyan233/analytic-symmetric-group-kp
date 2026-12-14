@@ -1,0 +1,3 @@
+'AnalyticKP.card_pinned_factorial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnalyticKP.last_touch_branch_factorial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnalyticKP.card_le_mul_of_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
